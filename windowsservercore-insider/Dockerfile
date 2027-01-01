@@ -9,7 +9,7 @@ RUN powershell -Command `
     $downloads = `
     @( `
         @{ `
-            uri = 'https://dotnetbinaries.blob.core.windows.net/servicemonitor/2.0.1.10/ServiceMonitor.exe'; `
+            uri = 'https://github.com/microsoft/IIS.ServiceMonitor/releases/download/v2.0.1.10/ServiceMonitor.exe'; `
             outFile = 'C:\ServiceMonitor.exe' `
         }, `
         @{ `
@@ -17,7 +17,7 @@ RUN powershell -Command `
             outFile = 'C:\LogMonitor\LogMonitor.exe' `
         }, `
         @{ `
-            uri = 'https://raw.githubusercontent.com/microsoft/iis-docker/master/windowsservercore-insider/LogMonitorConfig.json'; `
+            uri = 'https://raw.githubusercontent.com/microsoft/iis-docker/main/windowsservercore-insider/LogMonitorConfig.json'; `
             outFile = 'C:\LogMonitor\LogMonitorConfig.json' `
         } `
     ); `

@@ -1,35 +1,29 @@
 ![IIS Docker Image](https://avatars2.githubusercontent.com/u/6154722?v=3&s=200)
 # IIS Docker Image
 
-# Supported Windows Server, version 20H2 amd64 tags
+# Supported Windows Server 2025 amd64 tags
 
- `docker pull mcr.microsoft.com/windows/servercore/iis:windowsservercore-20H2`
+ `docker pull mcr.microsoft.com/windows/servercore/iis:windowsservercore-ltsc2025`
 
- [`windowsservercore-20H2, latest` (*windowsserver/Dockerfile*)](https://github.com/Microsoft/iis-docker/blob/master/windowsservercore-20H2/Dockerfile)
+ [`windowsservercore-ltsc2025, latest` (*windowsserver/Dockerfile*)](https://github.com/Microsoft/iis-docker/blob/main/windowsservercore-ltsc2025/Dockerfile)
 
-# Supported Windows Server, version 2004 amd64 tags
+# Supported Windows Server 2022 amd64 tags
 
- `docker pull mcr.microsoft.com/windows/servercore/iis:windowsservercore-2004`
+ `docker pull mcr.microsoft.com/windows/servercore/iis:windowsservercore-ltsc2022`
 
- [`windowsservercore-2004, latest` (*windowsserver/Dockerfile*)](https://github.com/Microsoft/iis-docker/blob/master/windowsservercore-2004/Dockerfile)
-
-# Supported Windows Server, version 1909 amd64 tags
-
- `docker pull mcr.microsoft.com/windows/servercore/iis:windowsservercore-1909`
-
- [`windowsservercore-1909, latest` (*windowsserver/Dockerfile*)](https://github.com/Microsoft/iis-docker/blob/master/windowsservercore-1909/Dockerfile)
+ [`windowsservercore-ltsc2022, latest` (*windowsserver/Dockerfile*)](https://github.com/Microsoft/iis-docker/blob/main/windowsservercore-ltsc2022/Dockerfile)
 
 # Supported Windows Server 2019 amd64 tags
 
  `docker pull mcr.microsoft.com/windows/servercore/iis:windowsservercore-ltsc2019`
 
- [`windowsservercore-ltsc2019, latest` (*windowsserver/Dockerfile*)](https://github.com/Microsoft/iis-docker/blob/master/windowsservercore-ltsc2019/Dockerfile)
+ [`windowsservercore-ltsc2019, latest` (*windowsserver/Dockerfile*)](https://github.com/Microsoft/iis-docker/blob/main/windowsservercore-ltsc2019/Dockerfile)
 
 # Supported Windows Server 2016 amd64 tags
 
  `docker pull mcr.microsoft.com/windows/servercore/iis:windowsservercore-ltsc2016`
 
- [`windowsservercore-ltsc2016, latest` (*windowsserver/Dockerfile*)](https://github.com/Microsoft/iis-docker/blob/master/windowsservercore-ltsc2016/Dockerfile)
+ [`windowsservercore-ltsc2016, latest` (*windowsserver/Dockerfile*)](https://github.com/Microsoft/iis-docker/blob/main/windowsservercore-ltsc2016/Dockerfile)
 
 ## What is IIS?
 Internet Information Services (IIS) for Windows® Server is a flexible, secure and manageable Web server for hosting anything on the Web.
@@ -37,7 +31,7 @@ Internet Information Services (IIS) for Windows® Server is a flexible, secure a
 ## How to use this image?
 ### Create a Dockerfile with your website
 ```Dockerfile
-FROM microsoft/iis
+FROM mcr.microsoft.com/windows/servercore/iis
 
 RUN powershell -NoProfile -Command Remove-Item -Recurse C:\inetpub\wwwroot\*
 
@@ -51,7 +45,9 @@ $ docker build -t iis-site .
 $ docker run -d -p 8000:80 --name my-running-site iis-site
 ```
 
-There is no need to specify an `ENTRYPOINT` in your Dockerfile since the `microsoft/iis` base image already includes an entrypoint application that monitors the status of the IIS World Wide Web Publishing Service (W3SVC).
+You do not need to specify an ENTRYPOINT in your Dockerfile because the microsoft/iis base image already includes an entrypoint application, ServiceMonitor.exe, which monitors the status of the IIS World Wide Web Publishing Service (W3SVC).
+
+**Note:** ServiceMonitor is available from https://github.com/microsoft/IIS.ServiceMonitor/releases. The original location, https://dotnetbinaries.blob.core.windows.net/, was retired in June 2025 and no longer serves files. See https://github.com/dotnet/announcements/issues/351 for more information.
 
 ### Verify in the browser
 
